@@ -44,8 +44,9 @@ async function saveSettings() {
     updates.push({ key: 'cooling_off_days', value: form.cooling_off_days })
   }
 
-  for (const update of updates) {
-    try {
+  busy.value = true
+  try {
+    for (const update of updates) {
       const res = await $fetch('/api/settings', {
         method: 'PATCH',
         body: update,
@@ -54,10 +55,12 @@ async function saveSettings() {
       if (data.value) {
         data.value.settings = res.settings
       }
-    } catch (e: any) {
-      console.error(`Failed to update ${update.key}:`, e)
-      throw e
     }
+  } catch (e: any) {
+    console.error(`Failed to update settings:`, e)
+    throw e
+  } finally {
+    busy.value = false
   }
 }
 </script>
