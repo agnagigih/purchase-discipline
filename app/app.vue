@@ -24,6 +24,7 @@ async function logout() {
       <NuxtLink to="/wishlist">Can I buy?</NuxtLink>
       <NuxtLink to="/transactions">Transactions</NuxtLink>
       <NuxtLink to="/value">Value</NuxtLink>
+      <NuxtLink to="/settings">Settings</NuxtLink>
       <span class="grow" />
       <span v-if="busy" class="muted">…</span>
       <button class="ghost" @click="logout">Log out</button>
