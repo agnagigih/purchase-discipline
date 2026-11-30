@@ -77,31 +77,29 @@ async function saveSettings() {
     <div class="card">
       <form @submit.prevent="saveSettings">
         <div class="form-group">
-          <label>Outstanding Limit (%)
+          <label>Outstanding Limit (decimal)
             <input
               v-model="form.outstanding_limit"
               type="number"
               min="0"
-              max="100"
-              step="0.1"
-              placeholder="e.g. 30"
+              step="0.01"
+              placeholder="e.g. 0.30"
             />
           </label>
-          <p class="help-text">Maximum percentage of salary you can owe at any time.</p>
+          <p class="help-text">Maximum ratio of salary you can owe at any time (0.30 = 30%).</p>
         </div>
 
         <div class="form-group">
-          <label>Monthly Spending Cap (%)
+          <label>Monthly Spending Cap (decimal)
             <input
               v-model="form.monthly_cap"
               type="number"
               min="0"
-              max="100"
-              step="0.1"
-              placeholder="e.g. 50"
+              step="0.01"
+              placeholder="e.g. 0.50"
             />
           </label>
-          <p class="help-text">Maximum percentage of salary to spend in a 30-day period.</p>
+          <p class="help-text">Maximum ratio of salary to spend in a 30-day period (0.50 = 50%).</p>
         </div>
 
         <div class="form-group">
