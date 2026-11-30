@@ -19,14 +19,6 @@ const hasChanges = computed(() =>
   form.cooling_off_days !== originalForm.cooling_off_days
 )
 
-const loadingMessage = ref('')
-
-watch(busy, (isBusy) => {
-  if (isBusy) {
-    loadingMessage.value = 'Saving settings...'
-  }
-})
-
 watch(data, (newData) => {
   if (newData?.settings) {
     form.outstanding_limit = newData.settings.outstanding_limit ? Number(newData.settings.outstanding_limit).toFixed(2) : ''
