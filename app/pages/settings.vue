@@ -29,8 +29,8 @@ watch(busy, (isBusy) => {
 
 watch(data, (newData) => {
   if (newData?.settings) {
-    form.outstanding_limit = String(newData.settings.outstanding_limit || '')
-    form.monthly_cap = String(newData.settings.monthly_cap || '')
+    form.outstanding_limit = newData.settings.outstanding_limit ? Number(newData.settings.outstanding_limit).toFixed(2) : ''
+    form.monthly_cap = newData.settings.monthly_cap ? Number(newData.settings.monthly_cap).toFixed(2) : ''
     form.cooling_off_days = String(newData.settings.cooling_off_days || '')
 
     Object.assign(originalForm, form)
