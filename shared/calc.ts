@@ -68,7 +68,6 @@ export function compute(data: Data, todayIn: Date = new Date()) {
 
   // --- outstanding ---
   const out = outstandingAt(cs, today)
-  const outEx = outstandingAt(cs, today, true)
   const forecast = Array.from({ length: 12 }, (_, i) => {
     const date = i === 0 ? today : monthStart(today, i)
     const v = outstandingAt(cs, date)
@@ -143,6 +142,20 @@ export function compute(data: Data, todayIn: Date = new Date()) {
   }
   const overCap = monthly.filter(m => m.status === 'Over cap').length
 
+  // --- spending by category (last 30 days) ---
+  const categoryMap: Record<string, number> = {}
+  const from30 = addDays(today, -30)
+  for (const t of tx) {
+    const d = parseDate(t.date)
+    if (d > from30 && d <= today && isOut(t)) {
+      const cat = t.category || 'Other'
+      categoryMap[cat] = (categoryMap[cat] || 0) + Number(t.amount)
+    }
+  }
+  const byCategory = Object.entries(categoryMap)
+    .map(([label, value]) => ({ label, value }))
+    .sort((a, b) => b.value - a.value)
+
   // --- annual summary ---
   const annual: Row[] = []
   if (tx.length) {
@@ -175,9 +188,9 @@ export function compute(data: Data, todayIn: Date = new Date()) {
   const played = value.filter(v => !v.isParent && v.hours > 0)
   const avgScore = played.length ? played.reduce((a, v) => a + v.score, 0) / played.length : 0
 
-  return { today, salary, limit, cap, cooling, out, outEx, rOut, rOutEx: ratio(outEx), outStatus: statusOf(rOut, s), outExStatus: statusOf(ratio(outEx), s),
+  return { today, salary, limit, cap, cooling, out, rOut, outStatus: statusOf(rOut, s),
     forecast, earliestUnderLimit, w30, w90, r30, r90, room30, room90, verdict, reasons, check, wishlist, moneyNotSpent,
-    monthly, overCap, annual, total, avgPerYear: total / years, value, avgScore, avgGrade: avgScore ? gradeOf(avgScore) : '-' }
+    monthly, overCap, annual, total, avgPerYear: total / years, byCategory, value, avgScore, avgGrade: avgScore ? gradeOf(avgScore) : '-' }
 }
 
 const pct0 = (x: number) => `${Math.round(x * 100)}%`

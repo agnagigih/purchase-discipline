@@ -15,10 +15,9 @@ onMounted(ensure)
 
     <div class="stats-grid">
       <div class="card">
-        <div class="muted">Outstanding / salary (incl. scam)</div>
+        <div class="muted">Outstanding / salary</div>
         <div class="big" :class="c.rOut > c.limit ? 'bad-text' : 'ok-text'">{{ pct(c.rOut) }}</div>
         <div class="muted">{{ rp(c.out) }} / month · {{ c.outStatus }} · limit {{ pct(c.limit, 0) }}</div>
-        <div class="muted">Excluding scam: {{ pct(c.rOutEx) }} ({{ c.outExStatus }})</div>
       </div>
       <div class="card">
         <div class="muted">Net spend, last 30 days</div>
@@ -35,6 +34,12 @@ onMounted(ensure)
         <div class="big ok-text">{{ rp(c.moneyNotSpent) }}</div>
         <div class="muted">Salary now {{ rp(c.salary) }}</div>
       </div>
+    </div>
+
+    <h2>Spending by category (last 30 days)</h2>
+    <div class="card">
+      <Bars v-if="c.byCategory.length" :items="c.byCategory" :fmt="rp" />
+      <p v-else class="muted">No spending in the last 30 days.</p>
     </div>
 
     <h2>Outstanding forecast (if you buy nothing)</h2>
